@@ -2,14 +2,16 @@
 Version: 0.7.0
 Date: 2026-11-13
   Features:
-    - a save with the original Noxys_Swimming switches to this mod without leftover storage ([#1](https://github.com/GreenTech-Solutions/Noxys_Swimming-Updated/issues/1))
+    - A save with the original Noxys Swimming switches to this mod without leftover data.
 ---------------------------------------------------------------------------------------------------
 Version: 0.6.0
 Date: 2026-11-11
-  Info:
-    - Published as Noxys_Swimming-Updated, a fork of Noxys Swimming 0.5.3 by Noxy
   Features:
-    - Support Factorio 2.1
+    - Supports Factorio 2.1.
+  Info:
+    - Published as Noxys Swimming (2.1), a fork of Noxys Swimming 0.5.3 by Noxy.
+  Mods incompatible:
+    - Noxys Swimming (new)
 ---------------------------------------------------------------------------------------------------
 Version: 0.5.3
 Date: 2025-04-08
