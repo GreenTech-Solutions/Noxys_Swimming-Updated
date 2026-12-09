@@ -2,18 +2,18 @@
 Version: 0.7.0
 Date: 2026-11-13
   Features:
-    - Saves with the original Noxys Swimming can switch to this mod.
+    - Saves with the original Noxys Swimming can switch to this mod
 ---------------------------------------------------------------------------------------------------
 Version: 0.6.0
 Date: 2026-11-11
   Features:
-    - Supports Factorio 2.1.
+    - Supports Factorio 2.1
   Info:
-    - Published as Noxys Swimming (2.1), a fork of Noxys Swimming 0.5.3 by Noxy.
+    - Published as Noxys Swimming (2.1), a fork of Noxys Swimming 0.5.3 by Noxy
   Mods incompatible:
     - Noxys Swimming (new)
 ---------------------------------------------------------------------------------------------------
 Version: 0.5.3
 Date: 2025-04-08
   Info:
-    - Noxys Swimming 0.5.3 by Noxy.
+    - Noxys Swimming 0.5.3 by Noxy
