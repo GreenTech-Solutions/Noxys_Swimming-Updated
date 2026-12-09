@@ -1,13 +1,8 @@
 ---------------------------------------------------------------------------------------------------
-Version: 0.7.1
-Date: 2026-12-08
-  Info:
-    - The changelog is rewritten in plain words for players, and every version lists the mods it made required, optional, incompatible or removed.
----------------------------------------------------------------------------------------------------
 Version: 0.7.0
 Date: 2026-11-13
   Features:
-    - A save with the original Noxys Swimming switches to this mod without leftover data.
+    - Saves with the original Noxys Swimming can switch to this mod.
 ---------------------------------------------------------------------------------------------------
 Version: 0.6.0
 Date: 2026-11-11
@@ -21,4 +16,4 @@ Date: 2026-11-11
 Version: 0.5.3
 Date: 2025-04-08
   Info:
-    - Release 0.5.3 by Noxy as published on the mod portal; the original has no changelog
+    - Noxys Swimming 0.5.3 by Noxy.
