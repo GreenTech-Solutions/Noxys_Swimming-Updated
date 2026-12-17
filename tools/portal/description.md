@@ -1,29 +1,35 @@
-# Noxys Swimming (2.1)
+## What it is
 
-> [Noxys Swimming](https://mods.factorio.com/mod/Noxys_Swimming) by Noxy, updated for Factorio 2.1 and published as `Noxys_Swimming-Updated`. All credit for the mod goes to Noxy. Source: [GreenTech-Solutions/Noxys_Swimming-Updated](https://github.com/GreenTech-Solutions/Noxys_Swimming-Updated).
->
-> **Coming from Noxys Swimming?** Remove it: this mod replaces it and will not load next to it. Setting names are unchanged.
+You can swim across the lakes of Nauvis, and cars and tanks can drive through them. Biters and spitters can cross too, so water no longer protects your factory. By default you swim slower than you walk, and you can't cross deep water.
 
-Now you can swim through water ... but beware ... so can **they**!
+Water splashes and ripples around you, and corpses in open water sink.
 
-## Features
-- Swimming!
-- Amphibious vehicles
-- Custom sounds
-- Custom water animations
-- Multiplayer compatible
+This is a fork of [Noxys Swimming](https://mods.factorio.com/mod/Noxys_Swimming) by Noxy. I ported it to Factorio 2.1.
 
-## Companion mod
+## Before you install
 
-[Noxys Waterfill](https://mods.factorio.com/mods/CobaltSky/Noxys_Waterfill). With swimming, waterfill is not as cheaty or deadly as without it.
+You can add the mod to an existing save.
 
-## Discord
+## Settings
 
-Want to discuss this mod or talk to Noxy directly? You can just go to the discord!
+- "Swimming speed" sets how fast you move in shallow water. A lower number makes you slower.
+- "Allow swimming in deep waters" opens the deep water of Nauvis as well.
+- "Deep water swimming speed" sets how fast you move in deep water.
+- "Visual FX for vehicles in water" turns on the water effects while you drive.
 
-| [![](http://cyanox.nl/discord-fmodportal.png "Discord Invite to Noxys Naughty Nook")](https://discord.gg/0bly1P1wIaTXv9W5) | [Discord Invite to Noxys Naughty Nook](https://discord.gg/0bly1P1wIaTXv9W5) |
-| --- | --- |
+The speed settings apply to cars and tanks too. Lower values slow them more. The first three are startup settings. The last one is a map setting that you can change in a running game.
 
-## GitHub
-| [Source](https://github.com/CyaNox/Noxys_Swimming) | [Changelog] (https://github.com/CyaNox/Noxys_Swimming/commits/master) | [Issues](https://github.com/CyaNox/Noxys_Swimming/issues) |
-| :---: | :---: | :---: |
+## Coming from Noxys Swimming?
+
+Use Factorio 2.1.18 or later. Back up your save, turn off Noxys Swimming and turn on this mod before loading. The two cannot be on at the same time. The settings have the same names as in Noxys Swimming. Check them once after switching.
+
+## Bugs and feedback
+
+**GitHub:** [Source](https://github.com/GreenTech-Solutions/Noxys_Swimming-Updated) · [Issues](https://github.com/GreenTech-Solutions/Noxys_Swimming-Updated/issues)
+
+Bug reports and feedback are also welcome in the Discussion tab.
+
+## Credits
+
+- Noxy, the author of [Noxys Swimming](https://mods.factorio.com/mod/Noxys_Swimming)
+- InspectorJ, AGFX and Robinhood76 on freesound.org for the water sounds, listed in [sounds/Readme.md](https://github.com/GreenTech-Solutions/Noxys_Swimming-Updated/blob/master/sounds/Readme.md)
