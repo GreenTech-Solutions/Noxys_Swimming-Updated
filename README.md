@@ -1,36 +1,37 @@
-# Noxys_Swimming-Updated
+> Players: the description, downloads and discussion are on the [mod portal page](https://mods.factorio.com/mod/Noxys_Swimming-Updated).
 
-> Fork of [Noxys Swimming](https://mods.factorio.com/mod/Noxys_Swimming) by Noxy, updated for Factorio 2.1 and
-> published as `Noxys_Swimming-Updated`. All credit for the mod goes to Noxy. Upstream source:
-> [NoxyNixie/Noxys_Swimming](https://github.com/NoxyNixie/Noxys_Swimming) (it ends at 0.5.2); `master` up to the tag
-> `v0.5.3` is release 0.5.3 from the mod portal as it is.
+# Noxys Swimming Updated
 
-The fork changes what 2.1 needs; the list is in [changelog.txt](changelog.txt).
+Source of the `Noxys_Swimming-Updated` mod for Factorio 2.1.
 
-## Switching from Noxys Swimming
+## Upstream
 
-Remove Noxys Swimming and install this mod: the two do not load together. Setting names are unchanged.
+A fork of [Noxys Swimming](https://mods.factorio.com/mod/Noxys_Swimming) by Noxy. The upstream repository [NoxyNixie/Noxys_Swimming](https://github.com/NoxyNixie/Noxys_Swimming) ends at 0.5.2, so the base is release 0.5.3 from the mod portal as it is, tagged `v0.5.3`. The fork ports the mod to Factorio 2.1 and lets saves with `Noxys_Swimming` switch over (`migrates_from` in `info.json`, `migrated_storage.lua`). Gameplay is unchanged.
+
+Setting names match upstream. Do not rename them: saves and `mod-settings.dat` depend on them.
+
+## Layout
+
+| Path | What |
+| --- | --- |
+| `settings.lua` | Startup speeds and the deep water switch, the map setting for vehicle splashes and ripples |
+| `data.lua` | Removes the `player` layer from the water tiles (deep water only with the setting), sets walking speed, vehicle friction and walking sounds, defines the splash and ripple smoke |
+| `control.lua` | Ripples and splashes around players, corpses in water replaced by a ripple. Drops the storage of a migrated `Noxys_Swimming` save: it holds only the last splash position and an unused corpse list |
+| `migrated_storage.lua` | Copy of `lua/migrated_storage.lua` from factorio-mod-tools. The check fails if it differs |
+| `locale/` | Setting names in 11 languages |
+| `graphics/` | Splash and ripple sprites |
+| `sounds/` | Water sounds, sources and licenses in `sounds/Readme.md` |
+| `tools/portal/` | Mod portal page (`description.md`) and the script that publishes it |
+
+## Checks and releases
+
+Checks, the load test and releases run through [factorio-mod-tools](https://github.com/GreenTech-Solutions/factorio-mod-tools) (`.github/workflows/release.yml`). Run `factorio-mod-check` locally before a pull request. A pull request with a release-triggering commit needs a `changes/<name>.<type>` fragment or the `no-notes` label (details in the factorio-mod-tools README). The release workflow writes the version and `changelog.txt`, so do not edit them by hand.
 
 ## License
 
-The Unlicense, as the original: [UNLICENSE](UNLICENSE). The original README follows.
+[The Unlicense](./UNLICENSE), as the original. The sounds keep their own licenses, listed in `sounds/Readme.md`.
 
----
+## Credits
 
-# Noxys Swimming
-
-A factorio modification that allows you to "swim" through water.
-
-## Discord
-
-Want to discuss this mod or talk to Noxy directly? You can just go to the discord!
-
-[<img src="http://cyanox.nl/discord.png" align="middle" title="Discord Invite to Noxys Naughty Nook"  /> Invite to Noxys Naughty Nook](https://discord.gg/0bly1P1wIaTXv9W5)
-
-## Companion mod
-
-[Noxys Waterfill](https://mods.factorio.com/mods/CobaltSky/Noxys_Waterfill). With swimming, waterfill is not as cheaty or deadly as without it.
-
-## Factorio mod portal
-
-[Factorio mod portal page.](https://mods.factorio.com/mods/CobaltSky/Noxys_Swimming)
+- Noxy, the author of Noxys Swimming
+- InspectorJ, AGFX and Robinhood76 for the water sounds
