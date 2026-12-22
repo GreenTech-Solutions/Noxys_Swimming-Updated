@@ -63,7 +63,8 @@ local function ripple_at_position(p, surface)
 end
 
 local function do_the_ripple(player)
-  ripple_at_position(player.character.position, player.surface)
+  local surface = player.character.surface
+  ripple_at_position(player.character.position, surface)
 end
 
 script.on_event(defines.events.on_tick, function(event)
@@ -81,25 +82,26 @@ end)
 script.on_event(defines.events.on_player_changed_position, function(e)
   local player = game.players[e.player_index]
   if not player.character then return end
+  local surface = player.character.surface
   local vfx_for_vehicles = settings.global["Noxys_Swimming-vfx-for-vehicles"].value
   if player.vehicle ~= nil and not vfx_for_vehicles then return end
   local position = player.character.position
   local oldpos = storage.lastposition[player.index]
-  if oldpos and oldpos.surface_index == player.surface.index and oldpos.x == position.x and oldpos.y == position.y then
+  if oldpos and oldpos.surface_index == surface.index and oldpos.x == position.x and oldpos.y == position.y then
     return
   end
   storage.lastposition[player.index] = {
-    surface_index = player.surface.index,
+    surface_index = surface.index,
     x = position.x,
     y = position.y,
   }
-  local tile = player.surface.get_tile(position)
+  local tile = surface.get_tile(position)
   if tile.valid then
     do_the_ripple(player)
-    if waters.clean[player.surface.get_tile(position).name] then
-      player.surface.create_entity { name = "water-splash-smoke", position = position }
-    elseif waters.green[player.surface.get_tile(position).name] then
-      player.surface.create_entity { name = "greenwater-splash-smoke", position = position }
+    if waters.clean[surface.get_tile(position).name] then
+      surface.create_entity { name = "water-splash-smoke", position = position }
+    elseif waters.green[surface.get_tile(position).name] then
+      surface.create_entity { name = "greenwater-splash-smoke", position = position }
     end
   end
 end)

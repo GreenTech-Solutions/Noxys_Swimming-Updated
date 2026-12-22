@@ -1,2 +1,3 @@
 Fixed missing splashes when two players swam at the same coordinates
 Fixed the loss of a player's items after dying in water
+Fixed ripples appearing on the surface a player looks at instead of the one the character swims on
