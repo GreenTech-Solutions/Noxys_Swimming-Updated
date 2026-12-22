@@ -9,20 +9,21 @@ local waters = {
 
 local migrated_storage = require("migrated_storage")
 
--- A save that had the original Noxys_Swimming (migrates_from in info.json) hands its storage over. It holds only the
--- last splash position and the corpse list that is reset on every configuration change, so it is dropped.
+-- A save that had the original Noxys_Swimming (migrates_from in info.json) hands its storage over. Its splash position
+-- was shared between players, so it is dropped and rebuilt per player.
 local function drop_original_storage()
   migrated_storage.take({ "Noxys_Swimming" })
 end
 
 script.on_configuration_changed(function()
   drop_original_storage()
-  storage.corpses = {}
+  storage.lastposition = {}
+  storage.corpses = nil
 end)
 
 script.on_init(function()
   drop_original_storage()
-  storage.corpses = storage.corpses or {}
+  storage.lastposition = {}
 end)
 
 local function ripple_at_position(p, surface)
@@ -83,10 +84,15 @@ script.on_event(defines.events.on_player_changed_position, function(e)
   local vfx_for_vehicles = settings.global["Noxys_Swimming-vfx-for-vehicles"].value
   if player.vehicle ~= nil and not vfx_for_vehicles then return end
   local position = player.character.position
-  local oldpos = storage.lastposition
-  if oldpos == nil then oldpos = { x = 0, y = 0 } end
-  if position.x == oldpos.x and position.y == oldpos.y then return end
-  storage.lastposition = position
+  local oldpos = storage.lastposition[player.index]
+  if oldpos and oldpos.surface_index == player.surface.index and oldpos.x == position.x and oldpos.y == position.y then
+    return
+  end
+  storage.lastposition[player.index] = {
+    surface_index = player.surface.index,
+    x = position.x,
+    y = position.y,
+  }
   local tile = player.surface.get_tile(position)
   if tile.valid then
     do_the_ripple(player)
@@ -98,9 +104,13 @@ script.on_event(defines.events.on_player_changed_position, function(e)
   end
 end)
 
+script.on_event(defines.events.on_player_removed, function(event)
+  storage.lastposition[event.player_index] = nil
+end)
+
 script.on_event(defines.events.on_post_entity_died, function(event)
   for _, v in pairs(event.corpses) do
-    if ripple_at_position(v.position, v.surface) then
+    if v.type ~= "character-corpse" and ripple_at_position(v.position, v.surface) then
       v.destroy()
     end
   end
