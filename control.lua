@@ -72,7 +72,7 @@ script.on_event(defines.events.on_tick, function(event)
     -- Ripple for players in water
     local vfx_for_vehicles = settings.global["Noxys_Swimming-vfx-for-vehicles"].value
     for _, player in pairs(game.connected_players) do
-      if player.character and (player.vehicle == nil or vfx_for_vehicles) then
+      if player.character and (player.physical_vehicle == nil or vfx_for_vehicles) then
         do_the_ripple(player)
       end
     end
@@ -84,7 +84,7 @@ script.on_event(defines.events.on_player_changed_position, function(e)
   if not player.character then return end
   local surface = player.character.surface
   local vfx_for_vehicles = settings.global["Noxys_Swimming-vfx-for-vehicles"].value
-  if player.vehicle ~= nil and not vfx_for_vehicles then return end
+  if player.physical_vehicle ~= nil and not vfx_for_vehicles then return end
   local position = player.character.position
   local oldpos = storage.lastposition[player.index]
   if oldpos and oldpos.surface_index == surface.index and oldpos.x == position.x and oldpos.y == position.y then
