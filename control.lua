@@ -9,20 +9,21 @@ local waters = {
 
 local migrated_storage = require("migrated_storage")
 
--- A save that had the original Noxys_Swimming (migrates_from in info.json) hands its storage over. It holds only the
--- last splash position and the corpse list that is reset on every configuration change, so it is dropped.
+-- A save that had the original Noxys_Swimming (migrates_from in info.json) hands its storage over. Its splash position
+-- was shared between players, so it is dropped and rebuilt per player.
 local function drop_original_storage()
   migrated_storage.take({ "Noxys_Swimming" })
 end
 
 script.on_configuration_changed(function()
   drop_original_storage()
-  storage.corpses = {}
+  storage.lastposition = {}
+  storage.corpses = nil
 end)
 
 script.on_init(function()
   drop_original_storage()
-  storage.corpses = storage.corpses or {}
+  storage.lastposition = {}
 end)
 
 local function ripple_at_position(p, surface)
@@ -62,7 +63,8 @@ local function ripple_at_position(p, surface)
 end
 
 local function do_the_ripple(player)
-  ripple_at_position(player.character.position, player.surface)
+  local surface = player.character.surface
+  ripple_at_position(player.character.position, surface)
 end
 
 script.on_event(defines.events.on_tick, function(event)
@@ -70,7 +72,7 @@ script.on_event(defines.events.on_tick, function(event)
     -- Ripple for players in water
     local vfx_for_vehicles = settings.global["Noxys_Swimming-vfx-for-vehicles"].value
     for _, player in pairs(game.connected_players) do
-      if player.character and (player.vehicle == nil or vfx_for_vehicles) then
+      if player.character and (player.physical_vehicle == nil or vfx_for_vehicles) then
         do_the_ripple(player)
       end
     end
@@ -80,27 +82,37 @@ end)
 script.on_event(defines.events.on_player_changed_position, function(e)
   local player = game.players[e.player_index]
   if not player.character then return end
+  local surface = player.character.surface
   local vfx_for_vehicles = settings.global["Noxys_Swimming-vfx-for-vehicles"].value
-  if player.vehicle ~= nil and not vfx_for_vehicles then return end
+  if player.physical_vehicle ~= nil and not vfx_for_vehicles then return end
   local position = player.character.position
-  local oldpos = storage.lastposition
-  if oldpos == nil then oldpos = { x = 0, y = 0 } end
-  if position.x == oldpos.x and position.y == oldpos.y then return end
-  storage.lastposition = position
-  local tile = player.surface.get_tile(position)
+  local oldpos = storage.lastposition[player.index]
+  if oldpos and oldpos.surface_index == surface.index and oldpos.x == position.x and oldpos.y == position.y then
+    return
+  end
+  storage.lastposition[player.index] = {
+    surface_index = surface.index,
+    x = position.x,
+    y = position.y,
+  }
+  local tile = surface.get_tile(position)
   if tile.valid then
     do_the_ripple(player)
-    if waters.clean[player.surface.get_tile(position).name] then
-      player.surface.create_entity { name = "water-splash-smoke", position = position }
-    elseif waters.green[player.surface.get_tile(position).name] then
-      player.surface.create_entity { name = "greenwater-splash-smoke", position = position }
+    if waters.clean[surface.get_tile(position).name] then
+      surface.create_entity { name = "water-splash-smoke", position = position }
+    elseif waters.green[surface.get_tile(position).name] then
+      surface.create_entity { name = "greenwater-splash-smoke", position = position }
     end
   end
 end)
 
+script.on_event(defines.events.on_player_removed, function(event)
+  storage.lastposition[event.player_index] = nil
+end)
+
 script.on_event(defines.events.on_post_entity_died, function(event)
   for _, v in pairs(event.corpses) do
-    if ripple_at_position(v.position, v.surface) then
+    if v.valid and v.type ~= "character-corpse" and ripple_at_position(v.position, v.surface) then
       v.destroy()
     end
   end
