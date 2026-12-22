@@ -2,6 +2,8 @@
 
 You can swim across the lakes of Nauvis, and cars and tanks can drive through them. Biters and spitters can cross too, so water no longer protects your factory. By default you swim slower than you walk, and you can't cross deep water.
 
+![Biters swim across a lake to a base](https://raw.githubusercontent.com/GreenTech-Solutions/Noxys_Swimming-Updated/master/tools/portal/inline/biters-swim.jpg)
+
 Water splashes and ripples around you, and corpses in open water sink.
 
 ![Swimming across a lake](https://i.imgur.com/vUAXZnU.mp4)

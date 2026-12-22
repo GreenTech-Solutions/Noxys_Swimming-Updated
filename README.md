@@ -21,7 +21,7 @@ Setting names match upstream. Do not rename them: saves and `mod-settings.dat` d
 | `locale/` | Setting names in 11 languages |
 | `graphics/` | Splash and ripple sprites |
 | `sounds/` | Water sounds, sources and licenses in `sounds/Readme.md` |
-| `tools/portal/` | Mod portal page (`description.md`), its gallery (`images/`) and the scripts that publish them |
+| `tools/portal/` | Mod portal page (`description.md`), its gallery (`images/`), the pictures in its text (`inline/`) and the scripts that publish them |
 
 ## Checks and releases
 
