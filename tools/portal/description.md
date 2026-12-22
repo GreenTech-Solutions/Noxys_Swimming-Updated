@@ -4,6 +4,8 @@ You can swim across the lakes of Nauvis, and cars and tanks can drive through th
 
 Water splashes and ripples around you, and corpses in open water sink.
 
+![Swimming across a lake](https://i.imgur.com/vUAXZnU.mp4)
+
 This is a fork of [Noxys Swimming](https://mods.factorio.com/mod/Noxys_Swimming) by Noxy. I ported it to Factorio 2.1.
 
 ## Before you install
