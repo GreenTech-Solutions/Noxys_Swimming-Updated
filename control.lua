@@ -110,7 +110,7 @@ end)
 
 script.on_event(defines.events.on_post_entity_died, function(event)
   for _, v in pairs(event.corpses) do
-    if v.type ~= "character-corpse" and ripple_at_position(v.position, v.surface) then
+    if v.valid and v.type ~= "character-corpse" and ripple_at_position(v.position, v.surface) then
       v.destroy()
     end
   end
